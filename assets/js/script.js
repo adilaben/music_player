@@ -139,7 +139,7 @@ const changeCardInfo = function () {
     <li>
       <button class="music-item ${i === 0 ? "playing" : ""}" data-playlist-toggler data-playlist-item="${i}">
       <div class="music-poster">
-        <img src="${musicData[i].posterUrl}" width="800" height="800" alt="${musicData[i].title} Album Poster"
+        <img src="${musicData[i].posterUrl}" width="400" height="400" alt="${musicData[i].title} Album Poster"
             class="img-cover">
           <div class="item-icon">
           <img
@@ -201,6 +201,7 @@ addEventOnElements(playlistItems, "click", function () {
   lastPlayedMusic = currentMusic;
   currentMusic = Number(this.dataset.playlistItem);
   changePlaylistItem();
+
 });
 
 /**
@@ -271,6 +272,7 @@ const playMusic = function () {
     audioSource.play();
     playBtn.classList.add("active");
     playInterval = setInterval(updateRunningTime, 500);
+
   } else {
     audioSource.pause();
     playBtn.classList.remove("active");

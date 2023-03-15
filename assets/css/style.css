@@ -154,13 +154,13 @@ body.modalActive {
 }
 
 ::-webkit-scrollbar-thumb {
-  background-color: transparent;
+  background-color: var(--charcoal);
   border-radius: var(--radius-pill);
 }
 
-body:hover::-webkit-scrollbar-thumb {
+/* body:hover::-webkit-scrollbar-thumb {
   background-color: var(--surface-variant);
-}
+} */
 /*-----------------------------------*\
   #REUSED STYLE
 \*-----------------------------------*/
@@ -413,19 +413,14 @@ body:hover::-webkit-scrollbar-thumb {
   width: 50%;
   height: 100vh;
   background: rgb(2, 0, 36);
-  background-color: var(--background);
-  border-top-left-radius: var(--radius-16);
-  border-bottom-left-radius: var(--radius-16);
-  box-shadow: var(--shadow-2);
   overflow-y: overlay;
   display: none;
-  transition: var(--transition-2);
   z-index: 4;
   padding: 32px;
 }
 
 .playlist:hover::-webkit-scrollbar-thumb {
-  background-color: var(--eerie-black_a95);
+  background-color: var(--charcoal);
 }
 
 .playlist.active {
@@ -543,6 +538,21 @@ body:hover::-webkit-scrollbar-thumb {
 \*-----------------------------------*/
 
 /**
+ * responsive for smaller than 280px screen
+ */
+
+ @media (max-width: 280px) {
+  .player .container {
+    display: block;
+  }
+
+  .playlist {
+    width: 60%;
+    padding: 5px;
+}
+ }
+
+/**
  * responsive for large than 575px screen
  */
 
@@ -622,6 +632,10 @@ body:hover::-webkit-scrollbar-thumb {
    * PLAYER
    */
 
+   .playlist:hover::-webkit-scrollbar-thumb {
+    background-color: var(--eerie-black_a95);
+  }
+  
   .player {
     --padding: 48px;
     text-align: left;
