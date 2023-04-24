@@ -130,7 +130,10 @@ const addEventOnElements = function (elements, eventType, callback) {
 const playlist = document.querySelector("[data-music-list]");
 
 const changeCardInfo = function () {
-  for (let i = 0, len = musicData.length; i < len; i++) {
+  const isMobile = window.innerWidth <= 767;
+  const musicDataToDisplay = isMobile ? musicData.slice(0, 4) : musicData;
+
+  for (let i = 0, len = musicDataToDisplay.length; i < len; i++) {
     playlist.innerHTML += `
     <li>
       <button class="music-item ${
@@ -150,7 +153,7 @@ const changeCardInfo = function () {
           class="soundBars"
         />
           </div>
-        </div>     
+        </div>
         <div class="music-info">
           <h2 class="headline-sm" data-title>${musicData[i].title}</h2>
           <p class="label-md artist" data-artist>${musicData[i].artist}</p>
