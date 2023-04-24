@@ -6,8 +6,8 @@
 
 const musicData = [
   {
-    backgroundImage: "./assets/images/Damn.jpg",
-    posterUrl: "./assets/images/Damn.jpg",
+    backgroundImage: "./assets/images/Damn.webp",
+    posterUrl: "./assets/images/Damn.webp",
     title: "Damn",
     album: "Love All Serve All",
     year: 2022,
@@ -33,8 +33,8 @@ const musicData = [
     musicPath: "./assets/music/Mo-Eh-Wa.mp3",
   },
   {
-    backgroundImage: "./assets/images/Kirari.jpg",
-    posterUrl: "./assets/images/Kirari.jpg",
+    backgroundImage: "./assets/images/Kirari.webp",
+    posterUrl: "./assets/images/Kirari.webp",
     title: "Kirari",
     album: "Love All Serve All",
     year: 2022,
@@ -137,12 +137,18 @@ const changeCardInfo = function () {
   for (let i = 0, len = musicData.length; i < len; i++) {
     playlist.innerHTML += `
     <li>
-      <button class="music-item ${i === 0 ? "playing" : ""}" data-playlist-toggler data-playlist-item="${i}">
+      <button class="music-item ${
+        i === 0 ? "playing" : ""
+      }" data-playlist-toggler data-playlist-item="${i}">
       <div class="music-poster">
-        <img src="${musicData[i].posterUrl}" width="400" height="400" alt="${musicData[i].title} Album Poster"
+        <img src="${musicData[i].posterUrl}" width="400" height="400" alt="${
+      musicData[i].title
+    } Album Poster"
             class="img-cover">
           <div class="item-icon">
           <img
+          width="498"
+          height="149"
           src="./assets/images/sound-bars.gif"
           alt="sound-bars"
           class="soundBars"
@@ -201,7 +207,6 @@ addEventOnElements(playlistItems, "click", function () {
   lastPlayedMusic = currentMusic;
   currentMusic = Number(this.dataset.playlistItem);
   changePlaylistItem();
-
 });
 
 /**
@@ -272,7 +277,6 @@ const playMusic = function () {
     audioSource.play();
     playBtn.classList.add("active");
     playInterval = setInterval(updateRunningTime, 500);
-
   } else {
     audioSource.pause();
     playBtn.classList.remove("active");

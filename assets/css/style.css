@@ -1,8 +1,4 @@
 /*-----------------------------------*\
-  #style.css
-\*-----------------------------------*/
-
-/*-----------------------------------*\
   #CUSTOM PROPERTY
 \*-----------------------------------*/
 
@@ -134,7 +130,7 @@ body {
   line-height: 1.5;
   min-height: 100vh;
   min-width: 250px;
-  background-image: url("../images/Damn.jpg");
+  background-image: url("../images/Damn.webp");
   background-size: 150%;
   background-position: top;
   overflow: overlay;
@@ -541,7 +537,7 @@ body.modalActive {
  * responsive for smaller than 280px screen
  */
 
- @media (max-width: 280px) {
+@media (max-width: 280px) {
   .player .container {
     display: block;
   }
@@ -549,8 +545,8 @@ body.modalActive {
   .playlist {
     width: 60%;
     padding: 5px;
+  }
 }
- }
 
 /**
  * responsive for large than 575px screen
@@ -632,10 +628,10 @@ body.modalActive {
    * PLAYER
    */
 
-   .playlist:hover::-webkit-scrollbar-thumb {
+  .playlist:hover::-webkit-scrollbar-thumb {
     background-color: var(--eerie-black_a95);
   }
-  
+
   .player {
     --padding: 48px;
     text-align: left;
@@ -769,4 +765,3 @@ body.modalActive {
     color: white;
   }
 }
-
