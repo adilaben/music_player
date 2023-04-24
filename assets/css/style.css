@@ -161,6 +161,17 @@ body.modalActive {
   #REUSED STYLE
 \*-----------------------------------*/
 
+.visually-hidden {
+  position: absolute;
+  top: -9999px;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(1px, 1px, 1px, 1px);
+  white-space: nowrap;
+}
+
 .material-symbols-rounded {
   font-variation-settings: "FILL" 0, "wght" 400, "GRAD" -25, "opsz" 24;
   width: 1em;

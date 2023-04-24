@@ -1,9 +1,5 @@
 "use strict";
 
-/**
- * all music information
- */
-
 const musicData = [
   {
     backgroundImage: "./assets/images/Damn.webp",
