@@ -674,21 +674,15 @@ body.modalActive {
  * responsive for smaller than 280px screen
  */
 
-@media (max-width: 280px) {
-  .player .container {
-    display: block;
-  }
-
-  .playlist {
-    width: 60%;
-    padding: 5px;
-  }
-}
-
 @media (max-width: 574px) {
+  body {
+    min-width: 0;
+  }
+
   .top-bar {
     height: 58px;
-    padding-inline: 14px;
+    padding-inline: max(14px, env(safe-area-inset-left));
+    padding-inline-end: max(14px, env(safe-area-inset-right));
   }
 
   .top-bar .title-lg {
@@ -696,29 +690,53 @@ body.modalActive {
   }
 
   .player {
-    --padding: 14px;
+    --padding: 12px;
     min-height: 100svh;
     padding-block-start: calc(58px + var(--padding));
-    padding-block-end: 28px;
+    padding-block-end: max(18px, env(safe-area-inset-bottom));
+    align-items: flex-start;
+    justify-content: center;
   }
 
   .player .container {
-    gap: 28px;
+    gap: clamp(18px, 5vh, 30px);
     max-height: none;
+    min-height: 0;
+    padding: clamp(16px, 4vw, 22px);
+    justify-items: center;
   }
 
   .music-banner {
-    max-width: min(78vw, 330px);
+    max-width: min(76vw, 310px);
     border-radius: 18px;
   }
 
   .music-content {
     display: flex;
     flex-direction: column;
+    align-items: center;
+    width: 100%;
+  }
+
+  .music-content .headline-sm,
+  .music-content .label-wrapper,
+  .music-content .artist,
+  .music-content .seek-control,
+  .music-content .player-control {
+    width: 100%;
   }
 
   .headline-sm {
-    font-size: clamp(2.2rem, 9vw, 3.2rem);
+    font-size: clamp(2.1rem, 8vw, 3.2rem);
+    line-height: 1.1;
+  }
+
+  .label-lg {
+    font-size: clamp(1.2rem, 4vw, 1.4rem);
+  }
+
+  .label-md {
+    font-size: 1.1rem;
   }
 
   .artist {
@@ -726,20 +744,21 @@ body.modalActive {
   }
 
   .player-control {
-    margin-block-start: 8px;
-    gap: 14px;
+    margin-block-start: 4px;
+    gap: clamp(4px, 2vw, 14px);
     justify-content: center;
+    width: 100%;
   }
 
   .player-control .btn-icon {
-    width: 48px;
-    height: 48px;
+    width: clamp(38px, 12vw, 48px);
+    height: clamp(38px, 12vw, 48px);
   }
 
   .player-control .play {
-    width: 68px;
-    height: 68px;
-    margin-inline: 8px;
+    width: clamp(54px, 17vw, 68px);
+    height: clamp(54px, 17vw, 68px);
+    margin-inline: clamp(2px, 2vw, 8px);
   }
 }
 
