@@ -691,7 +691,8 @@ body.modalActive {
 
   .player {
     --padding: 12px;
-    min-height: 100svh;
+    height: 100dvh;
+    min-height: 0;
     padding-block-start: calc(58px + var(--padding));
     padding-block-end: max(18px, env(safe-area-inset-bottom));
     align-items: flex-start;
@@ -700,14 +701,14 @@ body.modalActive {
 
   .player .container {
     gap: clamp(18px, 5vh, 30px);
-    max-height: none;
+    max-height: calc(100dvh - 70px);
     min-height: 0;
     padding: clamp(16px, 4vw, 22px);
     justify-items: center;
   }
 
   .music-banner {
-    max-width: min(76vw, 310px);
+    max-width: min(76vw, 310px, 34dvh);
     border-radius: 18px;
   }
 
