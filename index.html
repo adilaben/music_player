@@ -12,6 +12,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
       rel="preload"
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap"
       type="text/css"
@@ -53,7 +57,7 @@
       </div>
 
       <div class="top-bar-actions">
-        <button class="btn-icon" data-playlist-toggler>
+        <button class="btn-icon" data-playlist-toggler aria-label="Open playlist" aria-controls="playlist" aria-expanded="false">
           <span class="material-symbols-rounded">queue_music</span>
         </button>
       </div>
@@ -77,6 +81,7 @@
             </figure>
 
             <div class="music-content">
+              <p class="eyebrow" data-status>Ready to play</p>
               <h2 class="headline-sm" data-title>Damn</h2>
 
               <p class="label-lg label-wrapper wrapper">
@@ -114,7 +119,7 @@
                 </div>
 
                 <div class="volume">
-                  <button class="btn-icon" data-volume-btn>
+                  <button class="btn-icon" data-volume-btn aria-label="Mute">
                     <span class="material-symbols-rounded">volume_up</span>
                   </button>
 
@@ -137,7 +142,7 @@
               </div>
 
               <div class="player-control wrapper">
-                <button class="btn-icon toggle" data-repeat>
+                <button class="btn-icon toggle" data-repeat aria-label="Repeat">
                   <span class="material-symbols-rounded default-icon"
                     >repeat</span
                   >
@@ -146,11 +151,11 @@
                   >
                 </button>
 
-                <button class="btn-icon" data-skip-prev>
+                <button class="btn-icon" data-skip-prev aria-label="Previous track">
                   <span class="material-symbols-rounded">skip_previous</span>
                 </button>
 
-                <button class="btn-icon play" data-play-btn>
+                <button class="btn-icon play" data-play-btn aria-label="Play">
                   <span class="material-symbols-rounded default-icon"
                     >play_arrow</span
                   >
@@ -159,11 +164,11 @@
                   >
                 </button>
 
-                <button class="btn-icon" data-skip-next>
+                <button class="btn-icon" data-skip-next aria-label="Next track">
                   <span class="material-symbols-rounded">skip_next</span>
                 </button>
 
-                <button class="btn-icon toggle" data-shuffle>
+                <button class="btn-icon toggle" data-shuffle aria-label="Shuffle">
                   <span class="material-symbols-rounded">shuffle</span>
                 </button>
               </div>
@@ -173,7 +178,14 @@
 
         <!-- ---------- PLAYLIST ---------- -->
 
-        <div class="playlist" data-playlist>
+        <div class="playlist" id="playlist" data-playlist aria-label="Playlist">
+          <div class="playlist-head">
+            <div>
+              <p class="eyebrow">Your library</p>
+              <h2 class="playlist-title">Queue</h2>
+            </div>
+            <span class="track-count">12 tracks</span>
+          </div>
           <ul class="music-list" data-music-list></ul>
         </div>
 

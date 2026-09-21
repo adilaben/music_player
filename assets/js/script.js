@@ -130,19 +130,11 @@ const addEventOnElements = function (elements, eventType, callback) {
 const playlist = document.querySelector("[data-music-list]");
 
 const changeCardInfo = function () {
-  const isMobile = window.innerWidth <= 767;
-  const musicDataToDisplay = isMobile ? musicData.slice(0, 4) : musicData;
-
-  for (let i = 0, len = musicDataToDisplay.length; i < len; i++) {
-    playlist.innerHTML += `
+  playlist.innerHTML = musicData.map((track, index) => `
     <li>
-      <button class="music-item ${
-        i === 0 ? "playing" : ""
-      }" data-playlist-toggler data-playlist-item="${i}">
+      <button class="music-item" data-playlist-item="${index}" aria-label="Play ${track.title}">
       <div class="music-poster">
-        <img src="${musicData[i].posterUrl}" width="400" height="400" alt="${
-      musicData[i].title
-    } Album Poster"
+        <img src="${track.posterUrl}" width="400" height="400" alt="${track.title} Album Poster"
             class="img-cover">
           <div class="item-icon">
           <img
@@ -155,13 +147,12 @@ const changeCardInfo = function () {
           </div>
         </div>
         <div class="music-info">
-          <h2 class="headline-sm" data-title>${musicData[i].title}</h2>
-          <p class="label-md artist" data-artist>${musicData[i].artist}</p>
+          <h2 class="headline-sm">${track.title}</h2>
+          <p class="label-md artist">${track.artist}</p>
         </div>
       </button>
     </li>
-    `;
-  }
+    `).join("");
 };
 
 changeCardInfo();
@@ -177,10 +168,15 @@ const playlistSideModal = document.querySelector("[data-playlist]");
 const playlistTogglers = document.querySelectorAll("[data-playlist-toggler]");
 const overlay = document.querySelector("[data-overlay]");
 
-const togglePlaylist = function () {
-  playlistSideModal.classList.toggle("active");
-  overlay.classList.toggle("active");
-  document.body.classList.toggle("modalActive");
+const togglePlaylist = function (force) {
+  const isOpen = typeof force === "boolean"
+    ? force
+    : !playlistSideModal.classList.contains("active");
+
+  playlistSideModal.classList.toggle("active", isOpen);
+  overlay.classList.toggle("active", isOpen);
+  document.body.classList.toggle("modalActive", isOpen);
+  playlistTogglers.forEach((button) => button.setAttribute("aria-expanded", isOpen));
 };
 
 addEventOnElements(playlistTogglers, "click", togglePlaylist);
@@ -206,6 +202,7 @@ addEventOnElements(playlistItems, "click", function () {
   lastPlayedMusic = currentMusic;
   currentMusic = Number(this.dataset.playlistItem);
   changePlaylistItem();
+  togglePlaylist(false);
 });
 
 /**
@@ -219,6 +216,7 @@ const playerTitle = document.querySelector("[data-title]");
 const playerAlbum = document.querySelector("[data-album]");
 const playerYear = document.querySelector("[data-year]");
 const playerArtist = document.querySelector("[data-artist]");
+const playerStatus = document.querySelector("[data-status]");
 
 const audioSource = new Audio(musicData[currentMusic].musicPath);
 
@@ -275,10 +273,12 @@ const playMusic = function () {
   if (audioSource.paused) {
     audioSource.play();
     playBtn.classList.add("active");
+    playerStatus.textContent = "Now playing";
     playInterval = setInterval(updateRunningTime, 500);
   } else {
     audioSource.pause();
     playBtn.classList.remove("active");
+    playerStatus.textContent = "Paused";
     clearInterval(playInterval);
   }
 };
@@ -289,7 +289,7 @@ playBtn.addEventListener("click", function () {
 
 /** update running time while playing music */
 
-const playerRunningTime = document.querySelector("[data-running-time");
+const playerRunningTime = document.querySelector("[data-running-time]");
 
 const updateRunningTime = function () {
   playerSeekRange.value = audioSource.currentTime;
@@ -309,10 +309,10 @@ const ranges = document.querySelectorAll("[data-range]");
 const rangeFill = document.querySelector("[data-range-fill]");
 
 const updateRangeFill = function () {
-  let element = this || ranges[0];
+  const element = this && this instanceof HTMLInputElement ? this : ranges[0];
 
   const rangeValue = (element.value / element.max) * 100;
-  element.nextElementSibling.style.width = `${rangeValue}%`;
+  element.nextElementSibling.style.width = `${Math.min(rangeValue, 100)}%`;
 };
 
 addEventOnElements(ranges, "input", updateRangeFill);
@@ -341,6 +341,7 @@ const isMusicEnd = function () {
     playerSeekRange.value = audioSource.currentTime;
     playerRunningTime.textContent = getTimecode(audioSource.currentTime);
     updateRangeFill();
+    clearInterval(playInterval);
   }
 };
 
